@@ -1,0 +1,172 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact by Email-FreshNest</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url('https://techsquadteam.com/assets/profile/blogimages/d4b3de3dcb8c92e8ddabee5519058b1d.png') no-repeat center center/cover;
+      color: #fff;
+    
+    }
+
+    .overlay {
+      background-color: rgba(0, 0, 0, 0.65);
+      min-height: 100vh;
+      padding: 60px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+   
+      /* Media Query for devices with a max-width of 768px (tablets and below) */
+@media (max-width: 768px) {
+  .nav {
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .nav a {
+        margin-right: 0;
+      }
+
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    
+
+
+  .logo {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .numbers {
+    padding: 15px;
+    font-size: 18px;
+  }
+
+  .numbers p {
+    font-size: 18px;
+    margin: 10px 0;
+  }
+
+  .label {
+    font-size: 18px;
+  }
+}
+
+/* Media Query for devices with a max-width of 480px (smaller screens) */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 24px;
+    margin-bottom: 15px;
+  }
+
+  .numbers {
+    padding: 15px;
+    font-size: 16px;
+  }
+
+  .numbers p {
+    font-size: 16px;
+    margin: 8px 0;
+  }
+
+  .label {
+    font-size: 16px;
+  }
+
+  .nav a {
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+}
+
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 30px;
+      color: #facc15;
+    }
+
+    .numbers {
+      /* Removed background shading */
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .numbers p {
+      font-size: 20px;
+      margin: 15px 0;
+      color: #e2e8f0;
+    }
+
+    .label {
+      font-weight: bold;
+      color: #a5f3fc;
+    }
+    .header {
+      background-color:  #074051;
+      padding: 15px 30px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+
+    .logo {
+      font-size: 24px;
+      color: white;
+      font-weight: bold;
+    }
+
+    .nav a {
+  margin-right: 20px;
+  text-decoration: none;
+  color: white;
+}
+
+  </style>
+</head>
+<body >
+    <header class="header">
+        <h1 class="logo">FreshNest</h1>
+         <nav class="nav">
+          <a href="homepage.html" >Home</a>
+          <a href="services.html" >Services</a>
+          <a href="about.html">About</a>
+          <a href="contact.html" style="border-bottom: 2px solid white;">Contact</a>
+          <a href="index.html">Log Out</a>
+        </nav>
+      </header>
+
+    <div class="overlay">
+        <h1>📧 Contact FreshNest by Email</h1>
+        <div class="emails">
+          <p><span class="label">Customer Support: </span> <a href="mailto:support@riderent.com">support@riderent.com</a></p>
+          <p><span class="label">Booking Help: </span> <a href="mailto:booking@riderent.com">booking@riderent.com</a></p>
+          <p><span class="label">Corporate Inquiries: </span> <a href="mailto:corporate@riderent.com">corporate@riderent.com</a></p>
+          <p><span class="label">Technical Support:</span> <a href="mailto:tech@riderent.com">tech@riderent.com</a></p>
+          <p><span class="label">Book Service:</span> <a href="mailto:register@riderent.com">register@riderent.com</a></p>
+        </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FreshNest Services</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f7fafc;
+      color: #333;
+    }
+
+    .header {
+      background-color:  #074051;
+      padding: 15px 30px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      color: white;
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      margin-top: 10px;
+    }
+
+    .nav a {
+      margin-right: 25px;
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+    }
+
+    .hero {
+      margin-top: 100px;
+      height: 90vh;
+      background-image: url('https://t3.ftcdn.net/jpg/02/55/83/54/360_F_255835492_YBdivnm2jnwEANPCyCkzxH3bmNzwgep5.jpg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px;
+      color: #333131;
+      text-shadow: 0 3px 6px rgba(0,0,0,0.4);
+    }
+
+    .hero h1 {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 22px;
+      margin-bottom: 30px;
+      max-width: 600px;
+    }
+
+    .hero .cta {
+      background-color: #ffffff;
+      color: #4bb7ac;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .hero .cta:hover {
+      background-color: #e3f5f3;
+    }
+
+    .section {
+      padding: 60px 30px;
+      text-align: center;
+    }
+
+    .section h2 {
+      font-size: 36px;
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    .services-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+      padding: 20px;
+      width: 280px;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .card h4 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #4bb7ac;
+    }
+
+    .card p {
+      font-size: 15px;
+      color: #555;
+    }
+
+    .check-btn {
+      background-color: #074051;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 15px;
+    }
+
+    .check-btn:hover {
+      background-color: #4bb7ac;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .feature {
+      background-color: #e6f7f6;
+      padding: 25px;
+      border-radius: 15px;
+      width: 220px;
+      text-align: center;
+    }
+
+    .feature i {
+      font-size: 30px;
+      color: #4bb7ac;
+      margin-bottom: 10px;
+    }
+
+    .feature h5 {
+      margin-top: 10px;
+      font-size: 18px;
+    }
+
+    .footer {
+      background-color:  #074051;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 60px;
+    }
+
+    /* ✅ Custom styles for reviews section */
+    .reviews-section {
+      background-color: #e6f7f6;
+      padding: 50px 30px;
+      margin-top: 40px;
+      border-radius: 15px;
+    }
+
+    .reviews-section h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .cta-large {
+      background-color: #4bb7ac;
+      color: white;
+      padding: 18px 35px;
+      font-size: 20px;
+      font-weight: bold;
+      border-radius: 35px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .cta-large:hover {
+      background-color: #357f73;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 40px;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+
+      .services-grid, .features {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .nav {
+        justify-content: flex-start;
+        margin-left: 10px;
+      }
+
+      .nav a {
+        margin-right: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="logo">FreshNest</div>
+    <nav class="nav">
+      <a href="homepage.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="logout.html">Logout</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Bringing Freshness to Your Nest</h1>
+    <p><em>Professional house cleaning</em>, <em>event decor, and more — tailored for your comfort and lifestyle.</em></p>
+    <a href="book.html" class="cta">Book Now</a>
+  </section>
+
+  <section class="section">
+    <h2>Our Services</h2>
+    <div class="services-grid">
+      <div class="card">
+        <img src="https://www.paulscleaningmelbourne.com.au/wp-content/uploads/2023/09/house-cleaning-melbourne-jpg.jpg.webp" alt="Regular Cleaning">
+        <h4>Regular House Cleaning</h4>
+        <p>Keep your home clean, fresh, and organized with our routine house cleaning services. Perfect for maintaining daily hygiene and a stress-free living space.</p>
+        <a href="regular.html" class="check-btn">Check Services</a>
+      </div>
+      <div class="card">
+        <img src="https://busybeecleaningcompany.com/wp-content/uploads/2023/01/shutterstock_1934018414-1-1-800x534-1.jpeg" alt="Deep Cleaning">
+        <h4>Deep Cleaning</h4>
+        <p>Eliminate deep-seated dirt and grime with our intensive cleaning service. Ideal for seasonal refresh or post-renovation cleanup.</p>
+        <a href="deep.html" class="check-btn">Check Services</a>
+      </div>
+      <div class="card">
+        <img src="https://cdn.shopify.com/s/files/1/0508/6576/6572/files/Birthday_wall_decor_ideas_image.jpg?v=1698782917" alt="Event Decor">
+        <h4>Event Decor</h4>
+        <p>Make every event memorable with our beautiful and custom decor options.</p>
+        <a href="event.html" class="check-btn">Check Services</a>
+      </div>
+      <div class="card">
+        <img src="https://as2.ftcdn.net/jpg/01/04/61/19/1000_F_104611977_L5IyO4lGDkJoohqybPCVKcrcm5huXXsi.jpg" alt="Premium Ads">
+        <h4>Premium Ads/Add-ons</h4>
+        <p>Extra care with elderly, child-safe, and green cleaning. Custom packages and premium offers tailored to your unique needs.</p>
+        <a href="premium.html" class="check-btn">Check Services</a>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <i class="fas fa-star"></i>
+        <h5>Top Rated Staff</h5>
+        <p>Our team is trained and trusted.</p>
+      </div>
+      <div class="feature">
+        <i class="fas fa-shield-alt"></i>
+        <h5>Safety Guaranteed</h5>
+        <p>We follow strict safety protocols.</p>
+      </div>
+      <div class="feature">
+        <i class="fas fa-clock"></i>
+        <h5>Flexible Timing</h5>
+        <p>Choose slots that fit your routine.<br>Timings (9:00am to 6:00pm)</p>
+      </div>
+    </div>
+
+    <!-- ✅ Added Reviews Block with Larger Button -->
+    <div class="reviews-section">
+      <h2>Customer Reviews</h2>
+      <a href="reviews.html" class="cta-large">Click here to see reviews</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2025 FreshNest Services. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

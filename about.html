@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us - FreshNest Services</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f7fafc;
+      color: #333;
+    }
+
+    .header {
+      background-color:  #074051;
+      padding: 15px 30px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      color: white;
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      margin-top: 10px;
+    }
+
+    .nav a {
+      margin-right: 25px;
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+    }
+
+    .about-section {
+      margin-top: 60px;
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    .about-section img {
+  width: 80%;
+  height: 300px; /* or 250px, adjust as needed */
+  object-fit: cover;
+  margin-top: 20px; /* optional: reduce margin too */
+  border-radius: 10px;
+}
+
+    .about-section h1 {
+      font-size: 50px;
+      margin-bottom: 20px;
+      color: #074051;
+    }
+
+    .about-section p {
+      font-size: 18px;
+      margin-bottom: 30px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .why-choose {
+      padding: 60px 30px;
+      background-color: #e0f7f4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .why-choose img {
+      width: 50%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .why-choose .content {
+      width: 45%;
+      padding: 0 20px;
+    }
+
+    .why-choose h2 {
+      color: #074051;
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .why-choose p {
+      font-size: 18px;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .features {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 60px;
+      padding: 60px 30px;
+      background-color: #f5f5f5;
+    }
+
+    .features .feature-card {
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 30%;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .features .feature-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .features .feature-card img {
+      width: 50px;
+      margin-bottom: 20px;
+    }
+
+    .features .feature-card h5 {
+      font-size: 20px;
+      color: #074051;
+      margin-bottom: 10px;
+    }
+
+    .features .feature-card p {
+      font-size: 16px;
+      color: #555;
+    }
+
+    .explore-services {
+      background-color: #e0f7f4;
+      color: rgb(51, 47, 64);
+      text-align: center;
+      padding: 60px 30px;
+      margin-top: 60px;
+    }
+
+    .explore-services h2 {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .explore-services p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .explore-services a {
+      padding: 12px 24px;
+      background-color: white;
+      color: #074051;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .explore-services a:hover {
+      background-color: #e0f2f1;
+      color: #00796b;
+    }
+
+    .footer {
+      background-color:  #074051;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 60px;
+    }
+
+    @media (max-width: 768px) {
+      .why-choose {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .why-choose img {
+        width: 70%;
+        margin-bottom: 30px;
+      }
+
+      .why-choose .content {
+        width: 100%;
+      }
+
+      .features {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .features .feature-card {
+        width: 80%;
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">FreshNest</div>
+    <nav class="nav">
+      <a href="homepage.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="logout.html">Logout</a>
+    </nav>
+  </header>
+
+  <!-- About Section -->
+  <section class="about-section">
+    <img src="https://freshnestcleaningservicesllc.com/cdn/shop/files/fresh-nest_64683dac07c3f4_31591295.png?height=628&pad_color=ffffff&v=1688446249&width=1200" alt="FreshNest Services" />
+    <h1>About FreshNest</h1>
+    <p>At FreshNest, we are dedicated to transforming your living spaces with a range of high-quality cleaning services and event decor. Our professional team ensures your home is always spotless, fresh, and welcoming, providing services that go beyond the ordinary.</p>
+    <p>Whether it's a routine cleaning, a deep scrub, or designing a breathtaking event, we deliver exceptional results tailored to your needs. We believe in providing peace of mind and convenience, letting you focus on what truly matters.</p>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section class="why-choose">
+    <img src="https://img.freepik.com/premium-photo/why-choose-us_220873-5582.jpg" alt="Why Choose Us">
+    <div class="content">
+      <h2>Why Choose FreshNest?</h2>
+      <p>We are committed to delivering exceptional cleaning and décor services tailored to your needs. Our team uses eco-friendly products, ensures top-notch quality, and is dedicated to giving you a fresh and beautiful living space. From routine cleanings to one-time deep scrubs and event décor, we have you covered. Each member of our team is thoroughly trained to uphold the highest standards of cleanliness and presentation. We understand that every home and occasion is unique, which is why we offer flexible scheduling and customized plans that fit seamlessly into your lifestyle. Whether you're hosting a special event, refreshing your home for the season, or just in need of regular upkeep, FreshNest is here to make your space shine with care, comfort, and creativity..</p>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="feature-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/1046/1046849.png" alt="Cleaning Expertise">
+      <h5>Cleaning Expertise</h5>
+      <p>Highly trained professionals who bring the best techniques for cleaning every corner of your home.</p>
+    </div>
+    <div class="feature-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/2917/2917992.png" alt="Event Décor">
+      <h5>Creative Event Décor</h5>
+      <p>Make your event unforgettable with our personalized décor options, designed to reflect your style.</p>
+    </div>
+    <div class="feature-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/2885/2885439.png" alt="Premium Add-ons">
+      <h5>Premium Add-ons</h5>
+      <p>Choose from a range of premium services, including eco-friendly cleaning and personalized care packages.</p>
+    </div>
+  </section>
+
+  <!-- Explore Services Section -->
+  <section class="explore-services">
+    <h2>Explore Our Services</h2>
+    <p>Ready to experience the FreshNest difference? Whether you need regular cleaning or a one-time deep scrub, we’ve got you covered. Explore all the services we offer to transform your space today!</p>
+    <a href="services.html">Explore Services</a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 FreshNest Services. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

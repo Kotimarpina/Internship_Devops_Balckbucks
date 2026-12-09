@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Booking - FreshNest</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f9f9f9;
+      color: #333;
+      font-family: Arial, sans-serif;
+    }
+
+    nav {
+      background-color: #074051;
+      padding: 20px 30px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    nav .logo {
+      color: #fff;
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      font-size: 16px;
+      transition: 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #d2fff7;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 180px auto 40px;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      color: #3aaf9f;
+      margin-bottom: 15px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, select, label, textarea {
+      font-size: 16px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    select,
+    textarea {
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      width: 100%;
+    }
+
+    button {
+      background-color: #3aaf9f;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #2d9c8e;
+      transform: scale(1.04);
+    }
+
+    .note {
+      font-size: 14px;
+      color: #555;
+      margin-top: 15px;
+      background-color: #e6f7f5;
+      padding: 10px;
+      border-left: 4px solid #3aaf9f;
+      border-radius: 5px;
+    }
+
+    .working-hours {
+      font-size: 14px;
+      color: #444;
+      background-color: #e6f7f5;
+      padding: 10px;
+      border-left: 4px solid #3aaf9f;
+      margin-top: 10px;
+      border-radius: 5px;
+    }
+
+    .subservice-info {
+      margin-top: 15px;
+      padding: 15px;
+      background-color: #f0f0f0;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .container {
+        margin: 280px 20px 40px;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">FreshNest</div>
+    <ul>
+      <li><a href="homepage.html">Home</a></li>
+      <li><a href="services.html" style="border-bottom: 2px solid white;">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="index.html">Logout</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h2>Book a Service</h2>
+    <form onsubmit="return handleBooking(event)">
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="text" id="address" placeholder="Service Address" required />
+      <input type="tel" id="phone" placeholder="Phone Number" required />
+      <input type="email" id="email" placeholder="Email Address" required />
+
+      <label for="service">Select Service:</label>
+      <select id="service" required onchange="showSubServices()">
+        <option value="">-- Choose a Service --</option>
+        <option value="Regular Cleaning">Regular Housekeeping Services</option>
+        <option value="Deep Cleaning">Deep Cleaning Services</option>
+        <option value="Event Decor">Event & Home Decor Services</option>
+        <option value="Premium Add-ons">Premium Add-ons / Special Services</option>
+      </select>
+
+      <div id="subservice-container" class="subservice-info"></div>
+
+      <label for="date">Preferred Date:</label>
+      <input type="date" id="date" required />
+
+      <label for="notes">Additional Notes (Optional):</label>
+      <textarea id="notes" rows="4" placeholder="Any specific instructions..."></textarea>
+
+      <div class="note">
+        <strong>Note:</strong> Payment is collected offline after service completion via cash, card, or UPI.
+      </div>
+
+      <button type="submit">Confirm Booking</button>
+    </form>
+
+    <div class="working-hours">
+      <strong>Working Hours:</strong> Monday to Saturday: 9 AM - 6 PM. Sunday: Closed.
+    </div>
+  </div>
+
+  <script>
+    function handleBooking(event) {
+      event.preventDefault();
+
+      const formData = {
+        name: document.getElementById("name").value,
+        address: document.getElementById("address").value,
+        phone: document.getElementById("phone").value,
+        email: document.getElementById("email").value,
+        service: document.getElementById("service").value,
+        date: document.getElementById("date").value,
+        notes: document.getElementById("notes").value
+      };
+
+      localStorage.setItem("freshnestBooking", JSON.stringify(formData));
+      window.location.href = "payment.html"; // Redirect to payment
+    }
+
+    function showSubServices() {
+      const service = document.getElementById("service").value;
+      const subServiceContainer = document.getElementById("subservice-container");
+
+      let subserviceHTML = '';
+
+      if (service === "Regular Cleaning") {
+        subserviceHTML = `
+          <h3>Choose Sub-Service:</h3>
+          <ul>
+            <li><input type="checkbox" />  Sweeping & Mopping</li>
+            <li><input type="checkbox" /> Floor Scrubbing</li>
+            <li><input type="checkbox" />  Dusting</li>
+            <li><input type="checkbox" />  Bathroom & Toilet Cleaning</li>
+            <li><input type="checkbox" />  Kitchen Cleaning</li>
+            <li><input type="checkbox" />  Bed Making & Linen Change</li>
+            <li><input type="checkbox" />  Trash Removal</li>
+          </ul>
+        `;
+      } else if (service === "Deep Cleaning") {
+        subserviceHTML = `
+          <h3>Choose Sub-Service:</h3>
+          <ul>
+            <li><input type="checkbox" /> Sofa & Mattress Shampooing</li>
+            <li><input type="checkbox" /> Curtain & Carpet Cleaning</li>
+            <li><input type="checkbox" /> Window & Glass Cleaning</li>
+            <li><input type="checkbox" /> Wall & Ceiling Dusting</li>
+            <li><input type="checkbox" /> Kitchen Chimney Deep Clean</li>
+            <li><input type="checkbox" /> Refrigerator & Microwave Cleaning</li>
+            <li><input type="checkbox" /> Disinfection & Sanitization</li>
+          </ul>
+        `;
+      } else if (service === "Event Decor") {
+        subserviceHTML = `
+          <h3>Choose Sub-Service:</h3>
+          <ul>
+            <li><input type="checkbox" /> Birthday Party Decor</li>
+            <li><input type="checkbox" /> Wedding Decor</li>
+            <li><input type="checkbox" /> festive Decor</li>
+            <li><input type="checkbox" /> Cprporate Event Decor</li>
+          </ul>
+        `;
+      } else if (service === "Premium Add-ons") {
+        subserviceHTML = `
+          <h3>Choose Sub-Service:</h3>
+          <ul>
+            <li><input type="checkbox" /> Elderly Support Cleaning</li>
+            <li><input type="checkbox" /> Child-Safe Cleaning</li>
+            <li><input type="checkbox" /> Green Cleaning (eco-friendly)</li>
+            <li><input type="checkbox" /> Custom Cleaning Packages</li>
+          </ul>
+        `;
+      }
+
+      subServiceContainer.innerHTML = subserviceHTML;
+    }
+  </script>
+
+</body>
+</html>

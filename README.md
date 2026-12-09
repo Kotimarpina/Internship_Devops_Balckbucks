@@ -1,155 +1,135 @@
-# FreshNest – Dockerized Application Deployment on Amazon ECS Using AWS Fargate
+# 🏠 FreshNest - House Cleaning Services Website
 
-A team project focused on containerizing and deploying the FreshNest web application using Docker and AWS ECS/Fargate-compatible infrastructure, with local AWS service simulation through Floci.
+FreshNest is a responsive and user-friendly house cleaning service website that allows customers to explore cleaning services, book appointments, contact the service provider, and make online payments through a clean and modern interface.
 
-## 📌 Project Overview
+## 🌟 Features
 
-FreshNest is a web-based home services application that provides users with access to cleaning services and event decoration services.
+- 🏡 Attractive Home Page
+- 🧹 Deep Cleaning Services
+- 📅 Online Service Booking
+- 💳 Payment Page
+- 📞 Contact Page
+- 📧 Email Confirmation Page
+- 🎉 Event Cleaning Services
+- 👤 User Login & Logout
+- 📱 Responsive Design
+- ✨ Smooth Navigation
 
-The project demonstrates how a web application can be containerized using Docker and deployed through an ECS-style architecture using AWS service configurations.
-
-The AWS infrastructure was simulated locally using **Floci 2.6.0**, providing an environment to explore and test cloud deployment concepts.
-
-## 🎯 Project Objectives
-
-- Develop a web-based home services application.
-- Containerize the application using Docker.
-- Create and manage Docker images.
-- Configure an ECR-compatible container image repository.
-- Configure ECS cluster, task definition, and service.
-- Explore Fargate-compatible deployment configurations.
-- Configure VPC, subnets, route tables, and load balancing.
-- Understand containerized application deployment workflows.
+---
 
 ## 🛠️ Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| HTML | Web page structure |
-| CSS | Styling and layout |
-| JavaScript | Frontend functionality |
-| Docker | Application containerization |
-| Docker Desktop | Container and image management |
-| Amazon ECR | Container image registry |
-| Amazon ECS | Container orchestration |
-| AWS Fargate | Serverless container deployment configuration |
-| Floci 2.6.0 | Local AWS service emulation |
-| Visual Studio Code | Development environment |
+- HTML5
+- CSS3
+- JavaScript
 
-## 🏗️ Project Architecture
-
-The project follows this deployment workflow:
-
-1. Develop the FreshNest web application.
-2. Create a Dockerfile to containerize the application.
-3. Build the Docker image.
-4. Tag the image for the ECR-compatible repository.
-5. Configure the ECS cluster and task definition.
-6. Configure the ECS service and networking resources.
-7. Configure the Application Load Balancer.
-8. Verify container and service status.
+---
 
 ## 📂 Project Structure
 
-```text
+```
 FreshNest/
 │
 ├── index.html
 ├── homepage.html
 ├── about.html
-├── services.html
-├── signup.html
-├── signin.html
 ├── contact.html
+├── book.html
+├── deep.html
+├── event.html
+├── payment.html
+├── email.html
+├── logout.html
 │
-├── Dockerfile
-├── docker-compose.yml
-├── task-definition.json
-├── scaling-policy.json
-├── trust-policy.json
-├── .dockerignore
+├── css/
+│   └── style.css
+│
+├── js/
+│   └── script.js
+│
+├── images/
 │
 └── README.md
 ```
 
-## 🚀 Docker Setup
-
-### 1. Build the Docker Image
-
-```bash
-docker build -t freshnest:1.0 .
-```
-
-### 2. Run the Container
-
-```bash
-docker run -d -p 8080:80 --name freshnest-container freshnest:1.0
-```
-
-### 3. Verify Running Containers
-
-```bash
-docker ps
-```
-
-### 4. View Docker Images
-
-```bash
-docker images
-```
-
-## ☁️ Cloud Infrastructure Configuration
-
-The project includes the following AWS-compatible infrastructure components configured through the local emulator:
-
-- **Amazon ECR:** Container image repository.
-- **Amazon ECS:** Cluster and service configuration.
-- **AWS Fargate:** Task definition and launch configuration.
-- **Amazon VPC:** Virtual network configuration.
-- **Subnets:** Network segmentation across availability zones.
-- **Route Tables:** Network traffic routing configuration.
-- **Application Load Balancer:** Application traffic distribution.
-
-## 🧪 Testing and Verification
-
-The following activities were performed:
-
-- Verified Docker image creation and tagging.
-- Checked container execution through Docker Desktop.
-- Verified ECS cluster and service configuration.
-- Inspected task definition and container settings.
-- Verified ECR-compatible repository configuration.
-- Checked subnet, route table, and load balancer details.
-
-## 👥 Project Information
-
-**Project Type:** Team Project
-
-**Project Title:** Dockerized Application Deployment on Amazon ECS Using AWS Fargate
-
-**Application:** FreshNest – Home Services Platform
-
-**Internship Domain:** Cloud Infrastructure & DevOps Engineering
-
-**Organization:** BlackBucks
-
-## ⚠️ Implementation Note
-
-The AWS infrastructure components were configured and tested using Floci 2.6.0 as a local AWS emulator. This project demonstrates AWS-compatible deployment workflows and Fargate task configurations; it should not be considered a deployment on live AWS-managed ECS or Fargate infrastructure.
-
-## 📌 Future Enhancements
-
-- Deploy the application on live AWS infrastructure.
-- Implement automated CI/CD pipelines.
-- Integrate application monitoring and logging.
-- Improve application security and scalability.
-- Add database integration and backend services.
-
-## 📄 Conclusion
-
-The FreshNest project provided practical exposure to web application containerization, Docker image management, ECS architecture, ECR-compatible repositories, and cloud infrastructure configuration. It helped develop an understanding of modern container-based deployment and DevOps workflows.
+> *Note: Folder names may vary depending on your project structure.*
 
 ---
 
-**Developed as a Team Project**  
-*Cloud Infrastructure & DevOps Engineering Internship – BlackBucks*
+## 📄 Website Pages
+
+| Page | Description |
+|------|-------------|
+| Home | Landing page introducing FreshNest |
+| About | Information about the company |
+| Book | Schedule cleaning services |
+| Deep Cleaning | Details about deep cleaning packages |
+| Event Cleaning | Cleaning services for events |
+| Contact | Contact information and inquiry form |
+| Payment | Online payment page |
+| Email | Confirmation/Email page |
+| Logout | User logout page |
+
+---
+
+## ✨ Highlights
+
+- Simple and clean user interface
+- Easy navigation between pages
+- Responsive layout
+- Client-side form validation using JavaScript
+- Organized project structure
+
+---
+
+## 🔮 Future Enhancements
+
+- User Authentication
+- Admin Dashboard
+- Booking History
+- Payment Gateway Integration
+- Database Connectivity
+- Email Notifications
+- Service Tracking
+- Customer Reviews & Ratings
+
+---
+
+## 📸 Screenshots
+
+Add screenshots of your website here.
+
+Example:
+
+```
+screenshots/
+├── home.png
+├── booking.png
+├── payment.png
+├── contact.png
+```
+
+Then include them like:
+
+```markdown
+### Home Page
+
+![Home](screenshots/home.png)
+
+### Booking Page
+
+![Booking](screenshots/booking.png)
+```
+
+---
+
+## 👩‍💻 Author
+
+**Abhirishitha Naraharisetti**
+
+
+---
+
+## 📜 License
+
+This project is created for educational and learning purposes.

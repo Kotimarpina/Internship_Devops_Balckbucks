@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment - FreshNest</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f4f4f4;
+    }
+
+    nav {
+      background-color: #074051;
+      color: white;
+      padding: 20px 30px;
+      font-size: 24px;
+      font-weight: bold;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #074051;
+      margin-bottom: 20px;
+    }
+
+    .service-section label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .sub-service {
+      margin: 5px 0;
+    }
+
+    .sub-service input {
+      margin-right: 10px;
+    }
+
+    .coupon-section input {
+      padding: 8px;
+      width: 60%;
+      margin-right: 10px;
+    }
+
+    .payment-method {
+      margin: 10px 0;
+    }
+
+    button {
+      background: #3aaf9f;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #2d9c8e;
+    }
+
+    .total {
+      font-weight: bold;
+      font-size: 18px;
+      color: #333;
+    }
+
+    .note {
+      font-size: 14px;
+      color: #666;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>FreshNest</nav>
+
+  <div class="container">
+    <h2>Confirm Your Booking</h2>
+
+    <div class="service-section">
+      <label>Choose Sub-Services:</label>
+
+      <div><strong>🧼 Regular Cleaning</strong></div>
+      <div class="sub-service"><input type="checkbox" value="900" onchange="updateTotal()"> Sweeping & Mopping – ₹900</div>
+      <div class="sub-service"><input type="checkbox" value="800" onchange="updateTotal()"> Floor Scrubbing – ₹800</div>
+      <div class="sub-service"><input type="checkbox" value="700" onchange="updateTotal()"> Dusting – ₹700</div>
+      <div class="sub-service"><input type="checkbox" value="1000" onchange="updateTotal()"> Bathroom & Toilet Cleaning – ₹1000</div>
+      <div class="sub-service"><input type="checkbox" value="900" onchange="updateTotal()"> Kitchen Cleaning – ₹900</div>
+      <div class="sub-service"><input type="checkbox" value="900" onchange="updateTotal()"> Bed Making & Linen Change – ₹900</div>
+      <div class="sub-service"><input type="checkbox" value="1200" onchange="updateTotal()"> Trash Removal – ₹1200</div>
+
+      <br><br>
+      <div><strong>🧽 Deep Cleaning</strong></div>
+      <div class="sub-service">
+        <input type="checkbox" value="1000" onchange="updateTotal()"> Sofa & Mattress Shampooing – ₹1000
+      </div>
+      <div class="sub-service">
+        <input type="checkbox" value="900" onchange="updateTotal()"> Curtain & Carpet Cleaning – ₹900
+      </div>
+      <div class="sub-service">
+        <input type="checkbox" value="800" onchange="updateTotal()"> Window & Glass Cleaning – ₹800
+      </div>
+      <div class="sub-service">
+        <input type="checkbox" value="1000" onchange="updateTotal()"> Wall & Ceiling Dusting – ₹1000
+      </div>
+      <div class="sub-service">
+        <input type="checkbox" value="1000" onchange="updateTotal()"> Kitchen Chimney Deep Clean – ₹1000
+      </div>
+      <div class="sub-service">
+        <input type="checkbox" value="700" onchange="updateTotal()"> Refrigerator & Microwave Cleaning – ₹700
+      </div>
+      <div class="sub-service">
+        <input type="checkbox" value="800" onchange="updateTotal()"> Disinfection & Sanitization – ₹800
+      </div>
+      
+      <br><div><strong>🎉 Event Décor</strong></div>
+      <div class="sub-service"><input type="checkbox" value="1500" onchange="updateTotal()"> Birthday Party Decor – ₹1500</div>
+      <div class="sub-service"><input type="checkbox" value="5000" onchange="updateTotal()"> Wedding Decor – ₹5000</div>
+      <div class="sub-service"><input type="checkbox" value="2500" onchange="updateTotal()"> Festive Decor – ₹2500</div>
+      <div class="sub-service"><input type="checkbox" value="4000" onchange="updateTotal()"> Corporate Event Decor – ₹4000</div>
+      
+      <br><div><strong>🧓 Premium Add-ons</strong></div>
+      <div class="sub-service">
+        <input type="checkbox" value="900" onchange="updateTotal()"> Elderly Support Cleaning – ₹900
+      </div>
+      <div class="sub-service">
+        <input type="checkbox" value="1000" onchange="updateTotal()"> Child-Safe Cleaning – ₹1000
+      </div>
+      <div class="sub-service">
+        <input type="checkbox" value="1100" onchange="updateTotal()"> Green Cleaning – ₹1100
+      </div>
+      <div class="sub-service">
+        <input type="checkbox" value="1200" onchange="updateTotal()"> Custom Cleaning Packages – ₹1200
+      </div>
+      
+    <div class="coupon-section">
+      <label>Apply Coupon:</label>
+      <input type="text" id="coupon" placeholder="Enter code (e.g., SAVE10)" />
+      <button onclick="applyCoupon()">Apply</button>
+    </div>
+
+    <div class="payment-section">
+      <label>Choose Payment Method:</label>
+      <div class="payment-method"><input type="radio" name="payment" value="UPI" checked> UPI / PhonePe / Google Pay</div>
+      <div class="payment-method"><input type="radio" name="payment" value="COD"> Cash on Delivery</div>
+    </div>
+
+    <div class="summary">
+      <p class="total">Total: ₹<span id="totalAmount">0</span></p>
+      <div class="note">Note: Discount will apply if coupon is valid.</div>
+    </div>
+
+    <button onclick="confirmBooking()">Confirm & Pay</button>
+  </div>
+
+  <script>
+    let total = 0;
+    let discount = 0;
+
+    function updateTotal() {
+      const checkboxes = document.querySelectorAll('.sub-service input:checked');
+      total = 0;
+      checkboxes.forEach(cb => {
+        total += parseInt(cb.value);
+      });
+      document.getElementById('totalAmount').innerText = total - discount;
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById("coupon").value.trim().toUpperCase();
+      if (code === "SAVE10") {
+        discount = total * 0.10;
+        alert("Coupon applied: 10% off!");
+      } else if (code === "FRESH50") {
+        discount = 50;
+        alert("Coupon applied: ₹50 off!");
+      } else {
+        discount = 0;
+        alert("Invalid coupon code!");
+      }
+      updateTotal();
+    }
+
+    function confirmBooking() {
+      const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+      if (total - discount <= 0) {
+        alert("Please select at least one service.");
+        return;
+      }
+
+      alert(`Booking confirmed!\nTotal Amount: ₹${total - discount}\nPayment Mode: ${paymentMethod}`);
+      // Redirect or store data can go here
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign In</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-image: url('https://t4.ftcdn.net/jpg/07/12/30/25/360_F_712302517_lO6zmNr10bBzJ7xSliw9eSmy7uSonI4x.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      color: white;
+    }
+
+    .container {
+  display: flex;
+  flex-direction: row;
+  max-width: 900px;
+  width: 100%;
+  padding: 1.5rem;
+  gap: 2rem;
+  background-color: rgba(0, 0, 0, 0.15); 
+  border-radius: 20px;
+  flex-wrap: wrap;
+  backdrop-filter: blur(6px);
+}
+
+
+    .left, .right {
+      flex: 1 1 280px;
+    }
+
+    .left h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .left p {
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .icons i {
+      margin-right: 0.8rem;
+      color: white;
+      font-size: 1.3rem;
+    }
+
+    .right {
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 1.5rem;
+      max-width: 360px;
+      width: 100%;
+    }
+
+    .right h2 {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.5rem;
+      color: black;
+      border-radius: 4px;
+      border: none;
+    }
+
+    .password-group {
+      position: relative;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 1rem;
+      top: 68%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 0.75rem;
+      color: black;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.7rem;
+      background-color: teal;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 0.8rem;
+    }
+
+    .signup-link {
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .signup-link a {
+      color: teal;
+      text-decoration: none;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        align-items: center;
+        padding: 1.5rem;
+      }
+
+      .left, .right {
+        flex: 1 1 100%;
+        max-width: 100%;
+        text-align: center;
+      }
+
+      .left h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="left">
+    <h1>Welcome<br>Back</h1>
+    <p>It is a long established fact that a reader will be distracted by the readable content of a page.</p>
+    <div class="icons">
+      <i class="fab fa-facebook"></i>
+      <i class="fab fa-twitter"></i>
+      <i class="fab fa-instagram"></i>
+      <i class="fab fa-youtube"></i>
+    </div>
+  </div>
+
+  <div class="right">
+    <h2>Sign In</h2>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="email" placeholder="Enter your email" />
+    </div>
+
+    <div class="form-group password-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter password" />
+      <span class="toggle-password">
+        <i class="fa-solid fa-eye" onclick="toggleVisibility('password', this)"></i>
+      </span>
+    </div>
+
+    <button class="btn" onclick="signin()">Sign In</button>
+
+    <div class="signup-link">
+      Don’t have an account? <a href="signup.html">Sign Up</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggleVisibility(id, icon) {
+    const input = document.getElementById(id);
+    if (input.type === "password") {
+      input.type = "text";
+      icon.classList.remove("fa-eye");
+      icon.classList.add("fa-eye-slash");
+    } else {
+      input.type = "password";
+      icon.classList.remove("fa-eye-slash");
+      icon.classList.add("fa-eye");
+    }
+  }
+
+  function validateEmail(email) {
+    const regex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+    return regex.test(email);
+  }
+
+  function validatePassword(password) {
+    const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/;
+    return regex.test(password);
+  }
+
+  function signin() {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (!email || !password) {
+      alert("All fields are required.");
+      return;
+    }
+
+    if (!validateEmail(email)) {
+      alert("Email must be in the format xxxxxx@gmail.com");
+      return;
+    }
+
+    if (!validatePassword(password)) {
+      alert("Password must be at least 8 characters long and include uppercase, lowercase, number, and special character.");
+      return;
+    }
+
+    alert("Login successful!");
+    window.location.href = "homepage.html";
+  }
+</script>
+
+</body>
+</html>
